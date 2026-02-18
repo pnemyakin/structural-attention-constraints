@@ -1,0 +1,36 @@
+# Regularization baseline: Heavy weight decay (0.3)
+# For Table 4 (regularization ablation)
+
+model:
+  n_layers: 12
+  n_heads: 12
+  d_model: 768
+  d_head: 64
+  d_mlp: 3072
+  d_vocab: 50257
+  n_ctx: 512
+
+training:
+  batch_size: 2
+  grad_accum: 4
+  lr: 0.0006
+  weight_decay: 0.3
+  warmup_steps: 200
+  max_steps: 5000
+  max_grad_norm: 1.0
+  eval_every: 200
+  log_every: 200
+  eval_full: true
+
+constraints:
+  use_analytical: false
+  use_vq: false
+  use_lowrank: false
+  use_fused_mlp: false
+
+data:
+  dataset: wikitext2
+
+system:
+  device: cuda
+  seed: 42

@@ -1,0 +1,151 @@
+{
+  "experiment": "reg_baseline_ablation",
+  "question": "Is constrained-head benefit just regularization?",
+  "config": {
+    "dataset": "wikitext2",
+    "n_ctx": 512,
+    "steps": 5000,
+    "seeds": [
+      42,
+      137,
+      256
+    ],
+    "batch": "2x4=8"
+  },
+  "conditions": {
+    "A_vanilla": {
+      "mean": 5.6513,
+      "std": 0.0075,
+      "se": 0.0043,
+      "ci95_low": 5.6328,
+      "ci95_high": 5.6699,
+      "values": [
+        5.6489,
+        5.6597,
+        5.6454
+      ]
+    },
+    "B_75pct_heads": {
+      "mean": 5.3491,
+      "std": 0.0091,
+      "se": 0.0053,
+      "ci95_low": 5.3265,
+      "ci95_high": 5.3717,
+      "values": [
+        5.3417,
+        5.3592,
+        5.3462
+      ]
+    },
+    "D_dropout_01": {
+      "mean": 5.8086,
+      "std": 0.0142,
+      "se": 0.0082,
+      "ci95_low": 5.7735,
+      "ci95_high": 5.8438,
+      "values": [
+        5.8033,
+        5.798,
+        5.8247
+      ]
+    },
+    "E_wd_03": {
+      "mean": 5.6244,
+      "std": 0.0093,
+      "se": 0.0054,
+      "ci95_low": 5.6013,
+      "ci95_high": 5.6475,
+      "values": [
+        5.6189,
+        5.6351,
+        5.6191
+      ]
+    },
+    "F_dropout_wd": {
+      "mean": 5.7866,
+      "std": 0.0159,
+      "se": 0.0092,
+      "ci95_low": 5.7471,
+      "ci95_high": 5.826,
+      "values": [
+        5.7964,
+        5.7682,
+        5.7951
+      ]
+    }
+  },
+  "pairwise_tests": {
+    "A_vs_B_75pct_heads": {
+      "diff_mean": 0.3023,
+      "diff_std": 0.0043,
+      "t_statistic": 121.2102,
+      "p_value": 6.8e-05,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "A_vanilla vs B_75pct_heads",
+      "pct_vs_A": -5.35
+    },
+    "A_vs_D_dropout_01": {
+      "diff_mean": -0.1573,
+      "diff_std": 0.0207,
+      "t_statistic": -13.1588,
+      "p_value": 0.005726,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "A_vanilla vs D_dropout_01",
+      "pct_vs_A": 2.78
+    },
+    "A_vs_E_wd_03": {
+      "diff_mean": 0.027,
+      "diff_std": 0.0027,
+      "t_statistic": 17.0083,
+      "p_value": 0.003439,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "A_vanilla vs E_wd_03",
+      "pct_vs_A": -0.48
+    },
+    "A_vs_F_dropout_wd": {
+      "diff_mean": -0.1352,
+      "diff_std": 0.0232,
+      "t_statistic": -10.1114,
+      "p_value": 0.00964,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "A_vanilla vs F_dropout_wd",
+      "pct_vs_A": 2.39
+    },
+    "B_vs_D_dropout_01": {
+      "diff_mean": -0.4596,
+      "diff_std": 0.0199,
+      "t_statistic": -39.9185,
+      "p_value": 0.000627,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "B_75pct_heads vs D_dropout_01",
+      "pct_vs_B": 8.59
+    },
+    "B_vs_E_wd_03": {
+      "diff_mean": -0.2753,
+      "diff_std": 0.0022,
+      "t_statistic": -212.7935,
+      "p_value": 2.2e-05,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "B_75pct_heads vs E_wd_03",
+      "pct_vs_B": 5.15
+    },
+    "B_vs_F_dropout_wd": {
+      "diff_mean": -0.4375,
+      "diff_std": 0.0249,
+      "t_statistic": -30.4844,
+      "p_value": 0.001074,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "B_75pct_heads vs F_dropout_wd",
+      "pct_vs_B": 8.18
+    }
+  },
+  "total_time_s": 8495.6,
+  "total_time_min": 141.6
+}

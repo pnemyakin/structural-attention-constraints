@@ -1,0 +1,98 @@
+{
+  "experiment": "exp36_val: multi-seed statistical validation",
+  "config": {
+    "n_ctx": 512,
+    "batch_size": 2,
+    "grad_accum": 4,
+    "effective_batch": 8,
+    "lr": 0.0006,
+    "max_steps": 5000,
+    "seeds": [
+      42,
+      137,
+      256,
+      1337,
+      2024
+    ],
+    "eval": "FULL validation set"
+  },
+  "conditions": {
+    "A_vanilla": {
+      "mean": 5.6525,
+      "std": 0.0058,
+      "se": 0.0026,
+      "ci95_low": 5.6453,
+      "ci95_high": 5.6596,
+      "values": [
+        5.6489,
+        5.6597,
+        5.6454,
+        5.6565,
+        5.6519
+      ]
+    },
+    "B_75pct_heads": {
+      "mean": 5.3525,
+      "std": 0.0074,
+      "se": 0.0033,
+      "ci95_low": 5.3433,
+      "ci95_high": 5.3616,
+      "values": [
+        5.3435,
+        5.3594,
+        5.3484,
+        5.3606,
+        5.3504
+      ]
+    },
+    "C_fused_pipeline": {
+      "mean": 5.3957,
+      "std": 0.0127,
+      "se": 0.0057,
+      "ci95_low": 5.3799,
+      "ci95_high": 5.4115,
+      "values": [
+        5.3894,
+        5.4081,
+        5.3767,
+        5.4005,
+        5.4038
+      ]
+    }
+  },
+  "pairwise_tests": {
+    "A_vs_B": {
+      "diff_mean": 0.3,
+      "diff_std": 0.0038,
+      "t_statistic": 175.7932,
+      "p_value": 0.0,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "Vanilla vs 75% heads"
+    },
+    "A_vs_C": {
+      "diff_mean": 0.2568,
+      "diff_std": 0.0079,
+      "t_statistic": 72.3454,
+      "p_value": 0.0,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "Vanilla vs Fused+75%"
+    },
+    "B_vs_C": {
+      "diff_mean": -0.0432,
+      "diff_std": 0.0097,
+      "t_statistic": -9.9753,
+      "p_value": 0.000567,
+      "significant_005": true,
+      "significant_001": true,
+      "name": "75% heads vs Fused+75%"
+    }
+  },
+  "improvements": {
+    "B_vs_A_pct": -5.3074,
+    "C_vs_A_pct": -4.5431
+  },
+  "total_time_s": 14671.1,
+  "total_time_min": 244.5
+}

@@ -1,0 +1,11 @@
+# Exact package versions used for all reported results.
+# Use this for strict reproducibility.
+# For flexible installation, use requirements.txt instead.
+torch==2.10.0
+transformer-lens==2.17.0
+transformers==4.46.0
+numpy==1.26.4
+scipy==1.12.0
+datasets==2.21.0
+pyyaml==6.0.1
+matplotlib==3.8.0
