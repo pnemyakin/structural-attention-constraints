@@ -129,17 +129,6 @@ structural-attention-constraints/
 - Training time: ~20 minutes per run (5000 steps)
 - Full reproduction: ~24 hours
 
-## Citation
-
-```bibtex
-@misc{nemyakin2026structural,
-  title={Structural Constraints on Attention Routing Improve Language Model Training},
-  author={Nemyakin, Pavel S.},
-  year={2026},
-  note={Preprint}
-}
-```
-
 ## License
 
 MIT License - see LICENSE file for details.
